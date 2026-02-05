@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Waktu Pemulihan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+  --gold1:#f7e7a1;
+  --gold2:#d8b24c;
+  --gold3:#8a6a1f;
+}
+
+*{
+  box-sizing:border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at top, rgba(255,215,120,.35), transparent 45%),
+    radial-gradient(circle at bottom, rgba(255,215,120,.18), transparent 55%),
+    linear-gradient(180deg, #2a2a2a, #1a1a1a);
+}
+
+
+
+.wrap{
+  width:860px;
+  max-width:95%;
+  aspect-ratio:4/3;
+  position:relative;
+  overflow:hidden;
+  border-radius:0px;
+  box-shadow:0 25px 60px rgba(0,0,0,.8);
+}
+
+/* BACKGROUND BARU */
+.bg{
+  position:absolute;
+  inset:0;
+  background:url("https://i.pinimg.com/736x/27/7d/bd/277dbd8b9c418ee0a73e479ae2a3b7af.jpg")
+  center/cover no-repeat;
+  filter:contrast(1.1) saturate(1.1);
+  transform:scale(1.05);
+}
+
+/* OVERLAY MEWAH */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at top, rgba(255,215,120,.22), transparent 40%),
+    linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.85));
+}
+
+/* CORNER */
+.corner{
+  position:absolute;
+  width:40px;
+  height:40px;
+  border:2px solid rgba(255,215,140,.45);
+  border-radius:10px;
+}
+.c1{top:18px;left:18px}
+.c2{top:18px;right:18px}
+.c3{bottom:18px;left:18px}
+.c4{bottom:18px;right:18px}
+
+/* CONTENT */
+.content{
+  position:absolute;
+  inset:0;
+  color:#fff;
+  text-align:center;
+}
+
+.brand{
+  margin-top:32px;
+  font-size:42px;
+  letter-spacing:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  background:linear-gradient(180deg,var(--gold1),var(--gold2),var(--gold3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 6px 20px rgba(0,0,0,.7);
+}
+
+.est{
+  margin-top:6px;
+  font-size:12px;
+  letter-spacing:4px;
+  opacity:.75;
+}
+
+/* TITLE */
+.section-title{
+  margin-top:22px;
+  font-size:14px;
+  letter-spacing:6px;
+  font-weight:700;
+  background:linear-gradient(180deg,#f5e7a1,#cfa94a,#7d5b18);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 4px 16px rgba(0,0,0,.8);
+}
+
+/* TIME BOX */
+.cards{
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+.card{
+  width:170px;
+  padding:14px;
+  border-radius:14px;
+  background:rgba(0,0,0,.7);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 14px 35px rgba(0,0,0,.6);
+}
+
+.label{
+  font-size:13px;
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.time{
+  margin-top:6px;
+  font-size:38px;
+  font-weight:900;
+  color:#f6e7a6; /* emas terang */
+  text-shadow:
+    0 0 6px rgba(246,231,166,.6),
+    0 0 16px rgba(216,178,76,.6);
+
+}
+
+/* DESC */
+.desc{
+  position:absolute;
+  bottom:110px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  font-size:12px;
+  letter-spacing:1.6px;
+  line-height:1.6;
+  text-transform:uppercase;
+  color:#e8dca2; /* emas lembut */
+}
+
+
+.section-subtitle{
+  margin-bottom:10px;
+  font-size:13px;
+  letter-spacing:4px;
+  font-weight:700;
+  color:#e6d18a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="corner c1"></div>
+  <div class="corner c2"></div>
+  <div class="corner c3"></div>
+  <div class="corner c4"></div>
+
+  <div class="content">
+    <div class="brand">GUCCI</div>
+    <div class="est">EST 1975</div>
+
+    <div class="section-title">WAKTU PEMULIHAN</div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="label">MULAI</div>
+        <div class="time" id="mulai">--:--</div>
+      </div>
+      <div class="card">
+        <div class="label">SELESAI</div>
+        <div class="time" id="selesai">--:--</div>
+      </div>
+    </div>
+
+    <div class="desc">
+      <div class="section-subtitle">INFORMASI PROSES</div>
+      PEMULIHAN AKAN DI PROSES SECARA OTOMATIS. PENGGUNA HANYA PERLU MENUNGGU DI DALAM
+      "AKUN KERJA" SAMPAI PROSES PEMULIHAN SELESAI SESUAI DENGAN WAKTU YANG DITENTUKAN OLEH SISTEM
+    </div>
+  </div>
+</div>
+
+<script>
+const DURASI_MENIT = 5;
+
+function format(d){
+  return String(d.getHours()).padStart(2,'0') + ':' +
+         String(d.getMinutes()).padStart(2,'0');
+}
+
+const mulai = new Date();
+const selesai = new Date(mulai.getTime() + DURASI_MENIT * 60000);
+
+document.getElementById("mulai").innerText = format(mulai);
+document.getElementById("selesai").innerText = format(selesai);
+</script>
+
+</body>
+</html>
